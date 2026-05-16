@@ -1,0 +1,6 @@
+﻿@model Ingredient
+<form method="post" >
+    <label asp-for="Name">Name:</label>
+    <input type="text" asp-for="Name" />
+    <button class="btn btn-primary"  asp-action="Create" asp-controller="Ingredient">Create</button>
+</form>

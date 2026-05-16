@@ -1,0 +1,55 @@
+﻿@using Resturant_MVC.ViewModels
+@model OrderViewModel
+
+@{
+    ViewBag.Title = "Create Order";
+}
+
+<h1>Create Order</h1>
+
+<div class="row">
+
+    @foreach (var item in Model.Products)
+    {
+        <div class="col-md-3">
+
+            <form asp-action="AddItem" method="post">
+
+                <div class="card mb-3 shadow-sm" style="max-width: 250px;">
+
+                    <img src="@Url.Content("~/images/" + item.ImageUrl)"
+                         class="card-img-top"
+                         style="height: 150px; object-fit: cover;" />
+
+                    <div class="card-body p-2">
+
+                        <h6 class="card-title">@item.Name</h6>
+
+                        <p class="card-text small">@item.Description</p>
+
+                        <p class="mb-1 small">
+                            Price: @item.Price
+                        </p>
+
+                        <input type="hidden" name="ProductId" value="@item.Id" />
+
+                        <input type="number"
+                               name="Quantity"
+                               value="1"
+                               min="1"
+                               class="form-control form-control-sm mb-2" />
+
+                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                            Add to Order
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,8 @@
+﻿@model Ingredient
+<form asp-action="Edit" method="post">
+    <label asp-for="Name" class="control-label">Name</label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <input type="hidden" asp-for="IngredientId" />
+    <input type="submit" value="save" class="btn btn-primary mt-2" />
+
+</form>

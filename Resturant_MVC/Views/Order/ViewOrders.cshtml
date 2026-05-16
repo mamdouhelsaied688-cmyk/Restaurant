@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Resturant_MVC.Models.Order>
+@{
+    ViewBag.Title = "View Orders";
+}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Product Name</th>
+            <th>Order Date</th>
+            <th>Total Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+                <td>@string.Join(", ", order.Items.Select(oi => oi.Product.Name))</td>
+                <td>@order.OrderDate.ToString("MM/dd/yyyy")</td>
+                <td>@order.TotalAmount.ToString("C")</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

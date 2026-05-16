@@ -1,0 +1,26 @@
+﻿@model  Ingredient
+@{
+    ViewBag.Title = "Ingredient Details";
+}
+
+<table class="table">
+    <thead>
+         <tr>
+            <th>ProductName</th>
+            <th>Describtion</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ProductIngredients)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Product.Description</td>
+                <td>@item.Product.Price</td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+<a asp-controller="Ingredient" asp-action="Index">Back to List</a>

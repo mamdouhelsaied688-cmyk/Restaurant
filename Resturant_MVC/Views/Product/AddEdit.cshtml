@@ -1,0 +1,83 @@
+﻿@model Product
+@{
+    ViewBag.Title = ViewBag.Operation ;
+}
+<form method="post" class="for" asp-action="AddEdit" asp-controller="Product" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" name="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+     </div>
+     <div class="mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+     <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label"></label>
+            <input type="file" asp-for="ImageFile" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Categories</label>
+            @foreach (Category cat in ViewBag.Categories)
+            {
+                bool isChecked = cat.Id == Model.CategoryId;
+
+                <div class="form-check mb-2">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="catgId"
+                           value="@cat.Id"
+                           id="cat_@cat.Id"
+                           checked="@isChecked" />
+
+                    <label class="form-check-label"
+                           for="cat_@cat.Id">
+                        @cat.Name
+                    </label>
+
+                </div>
+            }
+
+        </div>
+    <div class="col" >
+
+    <label>Ingredients</label>
+    @foreach (Ingredient item in ViewBag.Ingredients)
+    {
+                bool isChecked = Model.ProductIngredients is not null && Model.ProductIngredients.Any(i => i.IngredientId==item.IngredientId);
+                <div class="form-check">
+            <input class="form-check-input"
+                   type="checkbox"
+                       name="ingredientIds"
+                   checked="@isChecked"
+                   value="@item.IngredientId" />
+            <label class="form-check-label">
+                @item.Name
+            </label>
+
+        </div>
+    }
+      </div>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" asp-controller="Product" class="btn btn-outline-dark">Go Back</a>
+</form>
